@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Como exibir textos com JavaScript</title>
+</head>
+
+<body>
+    <main>
+        <section class="container">
+            <h1>Como exibir textos com JavaScript em um documento HTML</h1>
+            <div class="tutorial">
+                <div class="tutorial-passo1">
+                    <h3>Passo 1 - Definição da seção</h3>
+                    <p>O primeiro passo é definir, por exemplo, uma seção onde será exibido os dados do arquivo
+                        JavaScript. Adicionando um atributo de identificador a esta seção.</p>
+                    <pre>
+                            <code>
+                                &ltsection id="texto-exibido"&gt&lt/section&gt
+                            </code>
+                        </pre>
+                </div>
+                <div class="tutorial-passo2">
+                    <h3>Passo 2 - Link com o arquivo JS</h3>
+                    <p>O segundo passo é adicionar, ao final do código HTML, a tag <span>script</span> para referenciar
+                        seu arvivo js, caso ele esteja em um arquivo separado.</p>
+                    <pre>
+                            <code>
+                                &ltscript src="js/dados.js"&gt&lt/script&gt
+                                &ltscript src="js/app.js"&gt&lt/script&gt
+                            </code>
+                        </pre>
+                </div>
+                <div class="tutorial-passo3">
+                    <h3>Passo 3 - Arquivo de dados</h3>
+                    <p>No terceiro passo temos o arquivo dados.js criado para armazenar todos os dados que serão
+                        exibidos na seção que definimos no passo 1. Neste arquivo definimos uma variável
+                        <span>dados</span> que irá receber um objeto com duas propriedades <span>titulo</span> e
+                        <span>paragráfo</span>.</p>
+                    <pre>
+                            <code>
+                                let dados = [
+                                    {
+                                        titulo:"Lorem Ipsum",
+                                        paragrafo:"Lorem ipsum dol..."
+                                    }
+                                ];
+                            </code>
+                        </pre>
+                </div>
+                <div class="tutorial-passo4">
+                    <h3>Passo 4 - Arquivo de funções</h3>
+                    <p>Por fim temos o arquivo app.js criado para armazenar a função <span>exibir</span>. Nesta função temos:</p>
+                    <ul>
+                        <li>a declaração da variável <span>section</span> que recebe o elemento pelo identificador;</li>
+                        <li>a variável <span>conteudo</span> que inicia vazia;</li>
+                        <li>o método <span>.forEach()</span> para percorrer cada elemento do array <span>dados</span>;
+                        </li>
+                        <li>a variável <span>conteudo</span> recebendo o bloco html com a inserção dos dados aos itens;
+                        </li>
+                        <li>em <span>section.innerHTML = conteudo;</span> recebe o elemento HTLM guardado em
+                            <span>section</span> e define o conteúdo <span>innerHTML</span> com o que foi montado em
+                            <span>conteudo</span>;</li>
+                        <li>por fim a função <span>exibir()</span> é acionada para que os processos sejam executados
+                            assim que o JavaScrip for carregado na página.</li>
+                    </ul>
+                    <pre>
+                            <code>
+                                function exibir() {
+                                    let section = document.getElementById("dados-exibidos");
+                                    let conteudo = "";
+
+                                    dados.forEach(item => {
+                                        conteudo += `
+                                            &lth3&gt${item.titulo}&lt/h3&gt
+                                            &ltp&gt${item.paragrafo}&lt/p&gt
+                                        `;
+                                    });
+
+                                    section.innerHTML = conteudo;
+                                }
+                                exibir();
+                            </code>
+                        </pre>
+                </div>
+            </div>
+            <h2>Resultado</h2>
+        </section>
+
+        <section class="dados-exibidos" id="dados-exibidos">
+        </section>
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
